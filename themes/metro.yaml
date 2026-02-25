@@ -115,9 +115,9 @@ Metro Red:
     $: |
       @supports (-webkit-backdrop-filter: none) or (backdrop-filter: none) {
         .mdc-dialog__surface {
-          backdrop-filter: blur(16px);
-          -webkit-backdrop-filter: blur(16px);
-          background-color: rgba(var(--rgb-mdc-theme-surface), .85) !important;
+          backdrop-filter: blur(16px) !important;
+          -webkit-backdrop-filter: blur(16px) !important;
+          background-color: rgba(var(--rgb-mdc-theme-surface), .50) !important;
         }
       }
       /* Disabled: causes content overflow and prevents scrolling (see #69)
@@ -132,9 +132,9 @@ Metro Red:
     ha-dialog$: |
       @supports (-webkit-backdrop-filter: none) or (backdrop-filter: none) {
         .mdc-dialog__surface {
-          backdrop-filter: blur(16px);
-          -webkit-backdrop-filter: blur(16px);
-          background-color: rgba(var(--rgb-mdc-theme-surface), .85) !important;
+          backdrop-filter: blur(16px) !important;
+          -webkit-backdrop-filter: blur(16px) !important;
+          background-color: rgba(var(--rgb-mdc-theme-surface), .50) !important;
         }
       }
       .mdc-dialog__surface {
@@ -222,8 +222,8 @@ Metro Red:
     .: |
       @supports (-webkit-backdrop-filter: none) or (backdrop-filter: none) {
         app-header, app-toolbar {
-          background-color: "rgba(var(--rgb-primary-background-color),.33)"
-          backdrop-filter: blur(8px);
+          background-color: rgba(var(--rgb-primary-background-color), .33) !important;
+          backdrop-filter: blur(8px) !important;
           -webkit-backdrop-filter: blur(8px);
         }
       }
