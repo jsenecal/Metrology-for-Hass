@@ -1,0 +1,40 @@
+@font-face {
+    font-family: "SegoeUI";
+    font-weight: normal;
+    src: url("/local/metro-theme/segoeui.woff2");
+}
+
+@font-face {
+    font-family: "SegoeUI";
+    font-weight: 100;
+    src: url("/local/metro-theme/segoeuil.woff2");
+}
+
+@font-face {
+    font-family: "SegoeUI";
+    font-weight: 200;
+    src: url("/local/metro-theme/segoeuisl.woff2");
+}
+
+@font-face {
+    font-family: "SegoeUI";
+    font-weight: 600;
+    src: url("/local/metro-theme/seguisb.woff2");
+}
+
+@font-face {
+    font-family: "SegoeUI";
+    font-weight: bold;
+    src: url("/local/metro-theme/segoeuib.woff2");
+}
+
+@font-face {
+    font-family: "SegoeUI";
+    font-weight: 900;
+    src: url("/local/metro-theme/seguibl.woff2");
+}
+
+html, body {
+  font-family: "SegoeUI", "Segoe UI Variable Static Text", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --paper-font-common-base_-_font-family: "SegoeUI", "Segoe UI Variable Static Text", "Segoe UI", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
