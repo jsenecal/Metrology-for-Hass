@@ -220,6 +220,17 @@ Metro Red:
 
   card-mod-root-yaml: &card-mod-root |
     .: |
+      .header {
+        background-color: rgba(var(--rgb-primary-background-color),.33) !important;
+        box-shadow: inset 0px 4px 6px -4px rgb(0 0 0 / 10%) !important;
+      }
+      .main-title {
+        font-size: var(--h5-font-size);
+        line-height: 1.1;
+        font-weight: var(--h5-font-weight);
+        text-transform: uppercase;
+        margin-left: 8px !important;
+      }
       ha-tab-group-tab::part(base) {
         text-transform: uppercase;
         font-weight: 600;
@@ -229,6 +240,10 @@ Metro Red:
   card-mod-sidebar: &card-mod-sidebar |
     .menu .title {
       font-weight: 600;
+    }
+    ha-list-item-button.selected::before {
+      border-left: 3px solid var(--accent-color) !important;
+      border-radius: var(--ha-card-border-radius) !important;
     }
 
   card-mod-view: &card-mod-view |
@@ -316,6 +331,7 @@ Metro Red:
       app-header-edit-background-color: rgb(var(--rgb-primary-color-darker))
       app-header-edit-text-color: var(--accent-text-color)
       app-header-border-bottom: none
+      app-header-backdrop-filter: "blur(8px)"
 
       # Material and Paper
       light-theme-disabled-color: var(--disabled-color)
@@ -838,6 +854,7 @@ Metro Red:
       app-header-edit-background-color: rgb(var(--rgb-primary-color-darker))
       app-header-edit-text-color: var(--accent-text-color)
       app-header-border-bottom: none
+      app-header-backdrop-filter: "blur(8px)"
 
       # Material and Paper
       light-theme-disabled-color: var(--disabled-color)
