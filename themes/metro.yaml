@@ -220,46 +220,15 @@ Metro Red:
 
   card-mod-root-yaml: &card-mod-root |
     .: |
-      @supports (-webkit-backdrop-filter: none) or (backdrop-filter: none) {
-        app-header, app-toolbar {
-          background-color: "rgba(var(--rgb-primary-background-color),.33)"
-          backdrop-filter: blur(8px);
-          -webkit-backdrop-filter: blur(8px);
-        }
-      }
-      app-toolbar [main-title] {
-        font-size: var(--h5-font-size);
-        line-height: 1.1;
-        font-weight: var(--h5-font-weight);
+      ha-tab-group-tab::part(base) {
         text-transform: uppercase;
-        margin-left: 8px !important;
-      }
-    app-header$: |
-      :host::before {
-        box-shadow: inset 0px 4px 6px -4px rgb(0 0 0 / 10%) !important;
-      }
-    ha-app-layout$app-header$app-toolbar$ha-tabs$: |
-      .iron-selected paper-tab {
-
+        font-weight: 600;
+        font-size: 10pt;
       }
 
   card-mod-sidebar: &card-mod-sidebar |
     .menu .title {
       font-weight: 600;
-    }
-    :host([expanded]) paper-icon-item {
-      width: 100%;
-    }
-    .iron-selected paper-icon-item {
-      border-left: 3px solid var(--accent-color) !important;
-      border-radius: var(--ha-card-border-radius) !important;
-      padding-left: 9px !important;
-    }
-    .profile.iron-selected paper-icon-item {
-      padding-left: 1px !important;
-    }
-    paper-icon-item span {
-      font-weight: normal !important;
     }
 
   card-mod-view: &card-mod-view |
@@ -489,13 +458,6 @@ Metro Red:
       sidebar-icon-color: var(--secondary-text-color)
       sidebar-background-color: var(--secondary-background-color)
 
-      # Sliders
-      paper-slider-knob-color: var(--accent-color)
-      paper-slider-knob-start-color: var(--paper-slider-knob-color)
-      paper-slider-pin-color: var(--paper-slider-knob-color)
-      paper-slider-active-color: var(--paper-slider-knob-color)
-      paper-slider-secondary-color: rgb(var(--rgb-primary-color-darker))
-
       # Labels
       label-badge-background-color: var(--primary-background-color)
       label-badge-text-color: var(--primary-text-color)
@@ -504,11 +466,6 @@ Metro Red:
       label-badge-blue: "#44A4CD"
       label-badge-yellow: "#D5AE43"
       label-badge-gray: "#5F6267"
-
-      # Cards
-      paper-dialog-background-color: var(--card-background-color)
-      paper-listbox-background-color: var(--secondary-background-color)
-      paper-card-background-color: var(--card-background-color)
 
       # Switches
       switch-checked-button-color: var(--primary-color)
@@ -523,12 +480,6 @@ Metro Red:
       ha-color-picker-wheel-shadow: none
       ha-color-picker-marker-borderwidth: 4
       ha-color-picker-marker-bordercolor: var(--accent-text-color)
-
-      # Toggles
-      paper-toggle-button-checked-button-color: var(--switch-checked-button-color)
-      paper-toggle-button-checked-bar-color: var(--switch-checked-track-color)
-      paper-toggle-button-unchecked-button-color: var(--switch-unchecked-button-color)
-      paper-toggle-button-unchecked-bar-color: var(--switch-unchecked-track-color)
 
       # Table
       table-row-background-color: var(--primary-background-color)
@@ -1029,13 +980,6 @@ Metro Red:
       sidebar-icon-color: rgba(0,0,0,.5)
       sidebar-background-color: var(--primary-background-color)
 
-      # Sliders
-      paper-slider-knob-color: var(--accent-color)
-      paper-slider-knob-start-color: var(--paper-slider-knob-color)
-      paper-slider-pin-color: var(--paper-slider-knob-color)
-      paper-slider-active-color: var(--paper-slider-knob-color)
-      paper-slider-secondary-color: rgb(var(--rgb-primary-color-darker))
-
       # Labels
       label-badge-background-color: var(--primary-background-color)
       label-badge-text-color: var(--primary-text-color)
@@ -1044,11 +988,6 @@ Metro Red:
       label-badge-blue: "#44A4CD"
       label-badge-yellow: "#D5AE43"
       label-badge-gray: "#5F6267"
-
-      # Cards
-      paper-dialog-background-color: var(--card-background-color)
-      paper-listbox-background-color: var(--secondary-background-color)
-      paper-card-background-color: var(--card-background-color)
 
       # Switches
       switch-checked-button-color: var(--primary-color)
@@ -1063,12 +1002,6 @@ Metro Red:
       ha-color-picker-wheel-shadow: none
       ha-color-picker-marker-borderwidth: 4
       ha-color-picker-marker-bordercolor: var(--accent-text-color)
-
-      # Toggles
-      paper-toggle-button-checked-button-color: var(--switch-checked-button-color)
-      paper-toggle-button-checked-bar-color: var(--switch-checked-track-color)
-      paper-toggle-button-unchecked-button-color: var(--switch-unchecked-button-color)
-      paper-toggle-button-unchecked-bar-color: var(--switch-unchecked-track-color)
 
       # Table
       table-row-background-color: var(--primary-background-color)
