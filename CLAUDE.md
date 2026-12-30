@@ -4,20 +4,18 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Metrology for Home Assistant is a collection of themes bringing Metro and Fluent design language (Microsoft Windows 10/11 style) to Home Assistant. It provides multiple color variants (Red, Blue, Green, Orange, Purple, Slate) with light and dark modes, plus custom Segoe UI typography.
+Metrology for Home Assistant is a collection of themes bringing Metro and Fluent design language (Microsoft Windows 10/11 style) to Home Assistant. It provides multiple color variants (Red, Blue, Green, Neon Green, Orange, Purple, Slate) with light and dark modes, plus custom Segoe UI typography.
 
-This is a maintained fork of [Madelena/Metrology-for-Hass](https://github.com/Madelena/Metrology-for-Hass) with updates for Home Assistant 2025.5+ and 2025.8+ compatibility.
+This is a maintained fork of [Madelena/Metrology-for-Hass](https://github.com/Madelena/Metrology-for-Hass) tracking upstream 3.0. The fork adds the Neon Green variants; keep other differences from upstream small so merges stay easy.
 
-**Minimum requirement:** Home Assistant 2025.5+
+**Minimum requirement:** Home Assistant 2026.6+, with UIX (not card-mod) for card, dialog and sidebar styling
 
 ## Architecture
 
 **Single Theme File**: All theme definitions live in `/themes/metro.yaml`. This file uses YAML anchors extensively for DRY color definitions. Structure:
-- Common base colors and HA 2025.5+ font variables (anchors at top)
-- HA 2025.8+ neutral color palette
-- Light/dark mode definitions
-- 6 color variant themes, each with Fluent (Win11) and Metro (Win10) styles
-- Each theme includes its own `ha-color-primary-*` palette (05-95 scale)
+- `Common Base` entries: shared typography, colors and layout, then dark/light, Metro and Fluent mode anchors
+- `&common-uix-mods`: UIX CSS and templates for cards, dialogs, sections and the sidebar
+- 7 color variants, each a Metro (Win10) theme and a Fluent (Win11) theme that merges the Metro one
 
 **Typography**: Font files in `/www/*.ttf` with `@font-face` definitions in `/www/style.css`
 
@@ -42,15 +40,16 @@ To validate locally, push changes and check GitHub Actions results.
 When editing `metro.yaml`:
 - Define reusable colors as YAML anchors at the top (e.g., `primary-color: &primary-color "#ff0000"`)
 - Reference anchors with `*anchor-name`
-- Maintain consistency across all 12 theme variants (6 colors × 2 styles)
+- Maintain consistency across all 14 theme variants (7 colors × 2 styles)
 - Theme CSS variables follow Home Assistant and Material Design conventions
 - Support for Mushroom cards and Browser Mod custom properties is included
 
-**HA 2025.x Compatibility:**
-- Each theme must include `ha-color-primary-*` palette (05, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95)
-- The `-40` value should match the theme's `primary-color`
-- Common base includes `ha-font-family-*`, `ha-font-size-*`, `ha-font-weight-*` variables
-- Common base includes `ha-color-neutral-*` grayscale palette
+**Color variants:**
+- Each Metro theme includes a `ha-color-primary-*` ramp (05, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95); Fluent inherits it
+- The `-50` value and `graph-color-1` match the theme's `primary-color`
+- Ramp steps follow `generateColorPalette` in the HA frontend (`src/common/color/palette.ts`)
+- Each theme sets `uix-theme` to its own name
+- Neon Green overrides text and active colors with dark green; `metrology-tile-on-color` sets the background of lit button tiles
 
 ## Code Style
 
