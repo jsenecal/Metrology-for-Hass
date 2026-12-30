@@ -13,8 +13,8 @@ This is a maintained fork of [Madelena/Metrology-for-Hass](https://github.com/Ma
 ## Architecture
 
 **Single Theme File**: All theme definitions live in `/themes/metro.yaml`. This file uses YAML anchors extensively for DRY color definitions. Structure:
-- `Common Base` entries: shared typography, colors and layout, then dark/light, Metro and Fluent mode anchors
-- `&common-uix-mods`: UIX CSS and templates for cards, dialogs, sections and the sidebar
+- Shared anchors, nested under a merged `modes` in Metro Red: `common-colors`, the dark/light, Metro and Fluent modes, and `common-uix-mods` (UIX CSS and templates)
+- They are nested because HA lists every top-level key in the theme picker. Upstream keeps them as top-level `Common Base` entries, so merge upstream with `-Xignore-space-change` and keep new shared blocks nested
 - 7 color variants, each a Metro (Win10) theme and a Fluent (Win11) theme that merges the Metro one
 
 **Typography**: Font files in `/www/*.ttf` with `@font-face` definitions in `/www/style.css`
