@@ -1827,7 +1827,8 @@ Fluent Green:
 
 
 # White is unreadable on neon, so text on the primary color, active states
-# and lit dark mode tiles use a dark green instead.
+# and lit dark mode tiles use a dark green instead. Active states are brighter
+# in dark mode, to stand out from the background.
 
 Metro Neon Green: &metro-neon-green
   <<: *common-uix-mods
@@ -1860,9 +1861,9 @@ Metro Neon Green: &metro-neon-green
     dark:
       <<: *metro-common-dark
       accent-text-color: "rgb(22,102,9)"
-      state-active-color: "rgb(22,102,9)"
-      control-switch-on-color: "rgb(22,102,9)"
-      control-slider-color: "rgb(22,102,9)"
+      state-active-color: "rgb(33,153,14)"
+      control-switch-on-color: "rgb(33,153,14)"
+      control-slider-color: "rgb(33,153,14)"
       metrology-tile-on-color: "rgb(22,102,9)"
     light:
       <<: *metro-common-light
@@ -1884,9 +1885,9 @@ Fluent Neon Green:
       card-background-color: "rgb(36,40,36)"
       rgb-card-background-color: "36,40,36"
       accent-text-color: "rgb(22,102,9)"
-      state-active-color: "rgb(22,102,9)"
-      control-switch-on-color: "rgb(22,102,9)"
-      control-slider-color: "rgb(22,102,9)"
+      state-active-color: "rgb(33,153,14)"
+      control-switch-on-color: "rgb(33,153,14)"
+      control-slider-color: "rgb(33,153,14)"
       metrology-tile-on-color: "rgb(22,102,9)"
 
     light:

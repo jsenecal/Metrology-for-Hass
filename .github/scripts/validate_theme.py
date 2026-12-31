@@ -9,7 +9,10 @@ from annotatedyaml.loader import load_yaml
 COLORS = ("Red", "Blue", "Green", "Neon Green", "Orange", "Purple", "Slate")
 STYLES = ("Metro", "Fluent")
 STEPS = ("05", "10", "20", "30", "40", "50", "60", "70", "80", "90", "95")
-MIN_CONTRAST = 4.5
+MIN_TEXT_CONTRAST = 4.5
+MIN_CONTROL_CONTRAST = 3
+CONTROL_COLORS = ("state-active-color", "control-switch-on-color", "control-slider-color")
+BACKGROUNDS = ("rgb-primary-background-color", "rgb-card-background-color")
 
 
 def parse_color(value):
@@ -82,8 +85,18 @@ def check_neon_contrast(name, theme):
         ),
     }
     for label, colors in pairs.items():
-        if (ratio := contrast(*colors)) < MIN_CONTRAST:
-            yield f"{name}: {label} contrast is {ratio:.2f}, need {MIN_CONTRAST}"
+        if (ratio := contrast(*colors)) < MIN_TEXT_CONTRAST:
+            yield f"{name}: {label} contrast is {ratio:.2f}, need {MIN_TEXT_CONTRAST}"
+
+    for mode, values in theme["modes"].items():
+        for key in CONTROL_COLORS:
+            for background in BACKGROUNDS:
+                ratio = contrast(values[key], f"rgb({values[background]})")
+                if ratio < MIN_CONTROL_CONTRAST:
+                    yield (
+                        f"{name}: {mode} {key} on {background} contrast is "
+                        f"{ratio:.2f}, need {MIN_CONTROL_CONTRAST}"
+                    )
 
 
 def validate(path):
