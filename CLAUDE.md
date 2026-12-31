@@ -23,11 +23,13 @@ This is a maintained fork of [Madelena/Metrology-for-Hass](https://github.com/Ma
 
 ## Validation
 
-GitHub Actions validate on push/PR:
-- **HACS Action**: Validates theme structure for Home Assistant Community Store compatibility
-- **hassfest**: Home Assistant's official theme validator
+GitHub Actions run on pull requests and pushes to `main`:
+- **Validate theme**: `.github/scripts/validate_theme.py` checks the theme list, modes, color ramps, parentheses and Neon Green contrast
+- **HACS Action**: Checks the repository for Home Assistant Community Store compatibility
 
-To validate locally, push changes and check GitHub Actions results.
+To validate locally: `pip install annotatedyaml && python .github/scripts/validate_theme.py`. Update `COLORS` in the script when adding a color.
+
+Pushing a `v*` tag validates the theme and then creates a GitHub release. Tags containing `-` become prereleases.
 
 ## Key Files
 
