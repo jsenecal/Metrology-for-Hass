@@ -212,7 +212,7 @@ Metro Red: &metro-red
         # Sidebar Menu
         sidebar-text-color: var(--primary-text-color)
         sidebar-selected-icon-color: var(--primary-color)
-        sidebar-selected-text-color: var(--sidebar-selected-icon-color))
+        sidebar-selected-text-color: var(--sidebar-selected-icon-color)
 
         # Labels
         label-badge-background-color: var(--primary-background-color)
